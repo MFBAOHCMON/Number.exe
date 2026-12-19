@@ -1,5 +1,5 @@
 # NUMBER.EXE
-A number guessing game
+A game where you guess the number from 1-100 with the least tries possible... can you do it in 1 try?
 
 ## Live Demo
 
@@ -11,6 +11,12 @@ A number guessing game
 - Guess a number
 - The computer will tell you if the number is too high or too low
 - Try to get it in the lowest attempts possible!
+
+## Run Locally
+1. Clone the repo:
+```bash
+git clone https://github.com/MFBAOHCMON/Number.exe
+```
 
 ## AI Declaration
 
