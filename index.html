@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Number Guesser!</title>
+
+<style>
+ body {
+  margin: 0;
+  background: #0d0d1a;
+  font-family: "Courier New", monospace;
+  color: #a3ff7a;
+  overflow-x: hidden;
+ }
+
+ .top {
+  padding: 20px 16px 0 16px;
+  text-align: center;
+ }
+
+ h1 {
+  font-size: 34px;
+  margin: 0;
+  line-height: 1;
+  letter-spacing: 2px;
+  color: #fff;
+  text-shadow: 3px 3px 0 #ff00e5;
+ }
+
+ h1 span {
+  color: #a3ff7a;
+  text-shadow: 2px 2px 0 #000;
+ }
+
+ p {
+  margin: 10px 0 0 0;
+  font-size: 13px;
+  color: #c9c9ff;
+ }
+
+ .wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px;
+ }
+
+ .screen {
+  width: 92%;
+  max-width: 420px;
+  background: #1a2f1a;
+  border: 6px solid #2d2d2d;
+  border-radius: 16px;
+  margin-top: 16px;
+  padding: 18px;
+  box-shadow: 0 0 0 3px #000, 8px 8px 0 #000;
+  text-align: center;
+ }
+
+ .small {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #6effa8;
+ }
+
+ .big {
+  font-size: 26px;
+  margin: 10px 0 0 0;
+  line-height: 1.2;
+  color: #fff;
+  min-height: 62px;
+ }
+
+ .controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+ }
+
+ input {
+  flex: 1;
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: bold;
+  padding: 12px;
+  border: 3px solid #000;
+  background: #d6ffd6;
+  color: #000;
+  text-align: center;
+ }
+
+ button {
+  font-family: inherit;
+  cursor: pointer;
+ }
+
+ .guessBtn {
+  background: #ff00e5;
+  color: white;
+  border: 3px solid #000;
+  box-shadow: 4px 4px 0 #000;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 12px 18px;
+ }
+
+ .guessBtn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #000;
+ }
+
+ .guessBtn:disabled {
+  opacity: 0.5;
+ }
+
+ .againBtn {
+  margin-top: 16px;
+  background: #ffe600;
+  color: #000;
+  border: 3px solid #000;
+  padding: 10px 18px;
+  font-size: 15px;
+  font-weight: bold;
+  display: none;
+ }
+
+ .tries {
+  margin-top: 16px;
+  font-size: 14px;
+  background: #000;
+  color: #a3ff7a;
+  border: 2px dashed #a3ff7a;
+  padding: 8px 12px;
+  display: inline-block;
+ }
+
+ .history {
+  width: 92%;
+  max-width: 420px;
+  margin: 16px 0 30px 0;
+ }
+
+ .history div {
+  background: #1e1e35;
+  color: #fff;
+  border: 2px solid #3d3d6b;
+  padding: 9px 10px;
+  margin-bottom: 6px;
+  font-size: 14px;
+ }
+
+ .footer {
+  text-align: center;
+  font-size: 11px;
+  padding-bottom: 20px;
+  color: #6666aa;
+ }
+</style>
+</head>
+
+<body>
+ <div class="top">
+  <h1>GUESS<span>EXE</span></h1>
+  <p>> insert coin to play... computer picked 1-100</p>
+ </div>
+ <div class="wrap">
+  <div class="screen">
+   <div class="small">:: COMPUTER SAYS ::</div>
+   <div class="big" id="msg">ENTER GUESS TO START_</div>
+   <div class="controls">
+    <input id="guessInput" type="number" placeholder="??" min="1" max="100" />
+    <button class="guessBtn" id="guessBtn">GUESS ></button>
+   </div>
+   <button class="againBtn" id="againBtn">PLAY AGAIN</button>
+   <div class="tries" id="triesText">TRIES: 0</div>
+  </div>
+  <div class="history" id="history"></div>
+ </div>
+ <div class="footer">high score: ??? // no cheating</div>
+ 
+ <script>
+  let secret = Math.floor(Math.random() * 100) + 1
+  let tries = 0
+  let won = false
+
+  let msg = document.getElementById("msg")
+  let triesText = document.getElementById("triesText")
+  let history = document.getElementById("history")
+  let input = document.getElementById("guessInput")
+  let btn = document.getElementById("guessBtn")
+  let again = document.getElementById("againBtn")
+
+  function doGuess() {
+   if (won) return
+
+   let v = parseInt(input.value)
+
+   if (isNaN(v) || v < 1 || v > 100) {
+    msg.textContent = "ERROR: 1-100 ONLY"
+    return
+   }
+
+   tries++
+   triesText.textContent = "TRIES: " + tries
+
+   let row = document.createElement("div")
+
+   if (v === secret) {
+    msg.textContent = "YOU WIN!! IT WAS " + secret
+    row.textContent = tries + ". " + v + " - CORRECT!!"
+    won = true
+    btn.disabled = true
+    again.style.display = "inline-block"
+   } else if (v < secret) {
+    msg.textContent = "HIGHER >> GO UP"
+    row.textContent = tries + ". " + v + " - too low"
+   } else {
+    msg.textContent = "<< LOWER - GO DOWN"
+    row.textContent = tries + ". " + v + " - too high"
+   }
+  
+   history.prepend(row)
+   input.value = ""
+   input.focus()
+  
+   if (won) {
+    let finalRow = document.createElement("div")
+    finalRow.textContent = "CLEARED IN " + tries + " TRIES"
+    finalRow.style.background = "#1a5c2a"
+    history.prepend(finalRow)
+   }
+  }
+
+  btn.onclick = () => {
+   doGuess()
+  }
+  
+  input.addEventListener("keydown", (e) => {
+   if (e.key === "Enter") {
+   doGuess()
+   }
+  })
+
+  again.onclick = () => {
+   secret = Math.floor(Math.random() * 100) + 1
+   tries = 0
+   won = false
+
+   triesText.textContent = "TRIES: 0"
+   msg.textContent = "NEW GAME. GUESS AGAIN_"
+   history.innerHTML = ""
+
+   btn.disabled = false
+   again.style.display = "none"
+
+   input.value = ""
+   input.focus()
+  }
+ </script>
+</body>
+</html>
